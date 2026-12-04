@@ -757,8 +757,9 @@ void Tui::tick() {
 
 void Tui::applySettings() { impl_->applySettings(); }
 
-int runTui(Ircx& ircx) {
+int runTui(Ircx& ircx, bool trueColor) {
     App app(gfx::theme(ircx.settings.get("ircx.theme")));
+    app.setColorMode(trueColor ? gfx::ColorMode::TrueColor : gfx::ColorMode::Palette256);
     Tui tui(app, ircx);
     ircx.start(true);
     app.run(30, [&tui]() { tui.tick(); });

@@ -7,6 +7,7 @@ with every change.
 
 | Date | Change |
 |---|---|
+| 2026-12-04 | **TUI colors: `-t` / `--truecolor` (default) and `--256`** — the terminal interface draws in 24-bit color, or with `--256` in the xterm 256-color palette (older terminals, slow links), as TUIRadio does; `runTui(..., trueColor)` sets the Graphicx App's ColorMode. Checked in a pseudo-terminal: only 38;2 colors by default, only 38;5 with `--256`. |
 | 2026-12-02 | **I1: IRCx, the first version** (Gustavo: "the most complete and rich IRC app … client with our Graphicx in a TUI, also use the VBx on my GH to implement a full language and a mcp service so it can connect to a IA to admin, to test connect to ai-pro.local via OpenIA"). The IRC engine (`src/irc`: servers, windows, IRCv3, SASL PLAIN, CTCP, DCC CHAT, logs, search, ignore, away, flood control, reconnect), the Graphicx TUI (`src/app`, `make check-no-render`), QBX scripting through the qbx submodule's new Core11 engine (`src/script`, six examples in `scripts/`), the shared tool registry (`src/tools`), the MCP server over stdio and Streamable HTTP (`src/mcp`), the OpenAI-compatible assistant and channel bot (`src/ai`), our own JSON, INI, HTTP and sockets; tests E1-E8, live AI E9. "VBx" does not exist on the owner's GitHub; qbx ("QBX — an embeddable QBASIC engine") is the one meant (D3). |
 
 ## 0. Decisions

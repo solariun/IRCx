@@ -52,7 +52,7 @@ private:
 };
 
 // Runs the interface full screen until /quit, Ctrl+Q or Ctrl+C.
-int runTui(Ircx& ircx);
+int runTui(Ircx& ircx, bool trueColor = true);
 
 }  // namespace ircx
 

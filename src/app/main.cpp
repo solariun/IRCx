@@ -88,6 +88,8 @@ void usage() {
         "  ircx ai models                    list the models at ai.base_url\n"
         "  ircx ai \"QUESTION\"                ask the assistant once (it may use the tools)\n"
         "  ircx --version | --help\n\n"
+        "  -t, --truecolor   the interface in 24-bit colors (default)\n"
+        "  --256             the interface in the xterm 256-color palette (older terminals, slow links)\n\n"
         "Settings: $IRCX_CONFIG or ~/.config/ircx/ircx.ini (created on first run).\n");
 }
 
@@ -97,13 +99,15 @@ int main(int argc, char** argv) {
     std::signal(SIGPIPE, SIG_IGN);
     std::string config = ircx::Settings::defaultPath();
     std::vector<std::string> args;
-    bool headless = false, noConnect = false, doc = false;
+    bool headless = false, noConnect = false, doc = false, trueColor = true;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         if (a == "--config" && i + 1 < argc) config = argv[++i];
         else if (a == "--headless") headless = true;
         else if (a == "--no-connect") noConnect = true;
         else if (a == "--doc") doc = true;
+        else if (a == "-t" || a == "--truecolor") trueColor = true;
+        else if (a == "--256") trueColor = false;
         else if (a == "--version" || a == "-v") {
             std::printf("IRCx 0.1\n");
             return 0;
@@ -179,5 +183,5 @@ int main(int argc, char** argv) {
         for (int i = 0; i < 5; ++i) app.runOnce(20);
         return 0;
     }
-    return ircx::runTui(app);
+    return ircx::runTui(app, trueColor);
 }

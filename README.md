@@ -81,7 +81,7 @@ login name as nick and a sample server. Then, in the input line:
 
 | Command | What it does |
 |---|---|
-| `ircx [--config FILE]` | the terminal interface |
+| `ircx [--config FILE]` | the terminal interface (24-bit color; `--256`: the xterm 256-color palette, for older terminals and slow links) |
 | `ircx --headless [--config FILE]` | no interface: every line printed to stdout; scripts, timers, the MCP HTTP server and the AI bot run (a bot, a bridge, a logger) |
 | `ircx mcp [--no-connect]` | an MCP server on stdin / stdout for an AI client (logs go to stderr); servers with `autoconnect` connect unless `--no-connect` |
 | `ircx ai models` | the models at `ai.base_url` |
